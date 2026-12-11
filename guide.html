@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doha Recycle | Step-by-Step Submission Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        html { scroll-behavior: smooth; }
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex; flex-direction: column; align-items: center;
+            padding: 0; margin: 0;
+            background: linear-gradient(160deg, #0a0f0d 0%, #101a14 40%, #0d1117 100%);
+            color: #e8e8e8; min-height: 100vh;
+        }
+        .site-header {
+            width: 100%; padding: 1rem 2rem;
+            background: rgba(20, 30, 24, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(76, 175, 80, 0.15);
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 0.75rem;
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .site-header h1 {
+            margin: 0; font-size: 1.5rem; font-weight: 700;
+            background: linear-gradient(135deg, #4caf50, #81c784, #a5d6a7);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .link-button {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 10px 22px;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: #fff; font-weight: 600; font-size: 0.9rem;
+            text-decoration: none; border-radius: 50px;
+            border: none; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+            transition: all 0.3s ease;
+        }
+        .link-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(76, 175, 80, 0.45);
+        }
+        .container {
+            width: 100%; max-width: 900px;
+            margin: 2rem auto; padding: 0 1.5rem;
+        }
+        .hero {
+            text-align: center; margin-bottom: 2.5rem;
+        }
+        .hero h2 {
+            font-size: 2.2rem; color: #fff; margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #81c784, #4caf50);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p { color: #aaa; font-size: 1.05rem; line-height: 1.6; }
+        .step-card {
+            background: rgba(20, 30, 24, 0.7);
+            border: 1px solid rgba(76, 175, 80, 0.2);
+            border-radius: 12px; padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+        }
+        .step-number {
+            display: inline-block; padding: 4px 12px;
+            background: #4caf50; color: #0a0f0d; font-weight: 700;
+            border-radius: 20px; font-size: 0.85rem; margin-bottom: 1rem;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .step-card h3 { color: #fff; margin-top: 0; font-size: 1.35rem; margin-bottom: 0.75rem; }
+        .step-card p { color: #ccc; line-height: 1.6; margin-bottom: 1.25rem; }
+        .guide-img-wrap {
+            text-align: center; background: #0a0f0d;
+            border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);
+            padding: 10px; overflow: hidden;
+        }
+        .guide-img {
+            max-width: 100%; height: auto; border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            max-height: 450px; object-fit: contain;
+        }
+        .site-footer {
+            width: 100%; text-align: center; padding: 2rem;
+            background: rgba(10, 15, 13, 0.9);
+            border-top: 1px solid rgba(76, 175, 80, 0.15);
+            color: #888; font-size: 0.9rem; margin-top: auto;
+        }
+        .site-footer a { color: #4caf50; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <h1>♻️ Doha Recycle Guide</h1>
+    <a href="index.html" class="link-button">🗺️ Back to Map</a>
+</header>
+
+<div class="container">
+    <div class="hero">
+        <h2>How to Submit a Recycling Bin</h2>
+        <p>Follow this step-by-step visual guide to locate bins in Doha, copy their precise coordinates, and contribute to Qatar's sustainability goals.</p>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="step-card">
+        <span class="step-number">Step 1</span>
+        <h3>Open Google Maps</h3>
+        <p>Open Google Maps on your smartphone or computer and navigate to the neighborhood where you spotted the recycling bin.</p>
+        <div class="guide-img-wrap">
+            <img src="guide_pics/open_maps.png" alt="Open Maps" class="guide-img">
+        </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-card">
+        <span class="step-number">Step 2</span>
+        <h3>Zoom In on Location</h3>
+        <p>Zoom in closely to the exact street, corner, or building landmark where the recycling bin is placed.</p>
+        <div class="guide-img-wrap">
+            <img src="guide_pics/zoom_in.png" alt="Zoom In" class="guide-img">
+        </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-card">
+        <span class="step-number">Step 3</span>
+        <h3>Choose Exact Location / Drop Pin</h3>
+        <p>Long press or click on the exact spot on the map to drop a pin. A card will appear showing the location details.</p>
+        <div class="guide-img-wrap">
+            <img src="guide_pics/choose_location.png" alt="Choose Location" class="guide-img">
+        </div>
+        <div class="guide-img-wrap" style="margin-top: 15px;">
+            <img src="guide_pics/Screenshot_20261210-172749_Maps (1).png" alt="Map Pin Details" class="guide-img">
+        </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step-card">
+        <span class="step-number">Step 4</span>
+        <h3>Copy Coordinates</h3>
+        <p>Copy the Latitude and Longitude values (e.g., 25.2854, 51.5310) from the map pin details.</p>
+        <div class="guide-img-wrap">
+            <img src="guide_pics/copy_coordinates.jpg" alt="Copy Coordinates" class="guide-img">
+        </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step-card">
+        <span class="step-number">Step 5</span>
+        <h3>Paste Coordinates in the Submission Form</h3>
+        <p>Scroll down to the submission form on the Doha Recycle map page, and paste your copied Latitude and Longitude into their respective fields. Add the bin description and select your Zone.</p>
+        <div class="guide-img-wrap">
+            <img src="guide_pics/paste_in_site.png" alt="Paste in Site" class="guide-img">
+        </div>
+    </div>
+
+    <!-- Step 6 -->
+    <div class="step-card">
+        <span class="step-number">Step 6</span>
+        <h3>Upload Photo & Submit</h3>
+        <p>Take or select a clear photo of the recycling bin from your camera or files, attach it to the form, and click Submit!</p>
+        <div class="guide-img-wrap">
+            <img src="guide_pics/open_camera_files.png" alt="Open Camera and Files" class="guide-img">
+        </div>
+        <div class="guide-img-wrap" style="margin-top: 15px;">
+            <img src="guide_pics/upload_image.png" alt="Upload Image" class="guide-img">
+        </div>
+    </div>
+
+    <div style="text-align: center; margin: 3rem 0;">
+        <a href="index.html#submit-section" class="link-button" style="padding: 14px 32px; font-size: 1.1rem;">🚀 Go to Submission Form Now</a>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <p>Built for a greener Doha 🌿 &mdash; <a href="index.html">Doha Recycle Map</a></p>
+</footer>
+
+</body>
+</html>
