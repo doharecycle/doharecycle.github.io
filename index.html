@@ -356,7 +356,7 @@
             const data = await response.json();
 
             // Filter for Verified records only
-            const records = data.records.filter(r => r.fields['Verified'] === true);
+            const records = data.records.filter(r => { const v = r.fields['Verified']; return v === true || v === "True" || v === "true"; });
             buildLeaderboard(records);
 
             allBins = records.map(r => {
