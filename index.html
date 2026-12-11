@@ -196,6 +196,27 @@
       .leaflet-popup-tip { background: #16221c !important; }
 
       /* ── Submit Section ── */
+
+      /* ── Leaderboard Section ── */
+      .leaderboard-section {
+        width: 100%; max-width: 1100px;
+        margin: 2rem auto; padding: 0 1rem;
+      }
+      .leaderboard-card {
+        background: rgba(20, 30, 24, 0.7);
+        border: 1px solid rgba(76, 175, 80, 0.2);
+        border-radius: 12px; padding: 1.5rem;
+      }
+      .leaderboard-grid {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 10px; margin-top: 1rem;
+      }
+      .leaderboard-item {
+        background: rgba(30, 40, 34, 0.6);
+        padding: 10px; border-radius: 6px;
+        display: flex; justify-content: space-between;
+      }
+
       .submit-section {
         width: 100%; max-width: 900px;
         margin: 3rem auto; padding: 0 1rem;
@@ -264,6 +285,14 @@
     </div>
 </div>
 
+<section class="leaderboard-section" id="leaderboard-section">
+    <div class="leaderboard-card">
+        <h3>🏆 Community Leaderboard</h3>
+        <div class="leaderboard-grid" id="leaderboard-grid"></div>
+    </div>
+</section>
+
+
 <section class="submit-section" id="submit-section">
     <div class="section-header">
         <h2>📍 Found a Recycling Bin?</h2>
@@ -326,7 +355,11 @@
             const response = await fetch(url, { headers: { 'Authorization': `Bearer ${AIRTABLE_TOKEN}` } });
             const data = await response.json();
 
-            allBins = data.records.map(r => {
+            // Filter for Verified records only
+            const records = data.records.filter(r => r.fields['Verified'] === true);
+            buildLeaderboard(records);
+
+            allBins = records.map(r => {
                 const fields = r.fields;
                 const photoData = fields['Photo'];
                 let photoHtml = '';
@@ -352,6 +385,23 @@
         } catch (e) {
             console.error('Error fetching bins:', e);
         }
+    }
+
+    function buildLeaderboard(records) {
+        const grid = document.getElementById('leaderboard-grid');
+        if (!grid) return;
+        const counts = {};
+        records.forEach(r => {
+            const user = (r.fields['Username'] || '').trim();
+            if (user) counts[user] = (counts[user] || 0) + 1;
+        });
+        const sorted = Object.entries(counts).sort((a,b) => b[1] - a[1]);
+        grid.innerHTML = sorted.map(([u, c]) => `
+            <div class="leaderboard-item">
+                <span><b>${u}</b></span>
+                <span>${c} bins</span>
+            </div>
+        `).join('');
     }
 
     function renderList(bins) {
