@@ -436,7 +436,16 @@
                     opacity: 1,
                     fillOpacity: 0.95
                 }).addTo(map)
-                  .bindPopup(`<b>${bin.description}</b><br><b>Type:</b> ${bin.type}<br><b>Zone:</b> ${bin.zone}${bin.photoHtml}`);
+                  .bindPopup(`
+                    <b>${bin.description}</b><br>
+                    <b>Type:</b> ${bin.type}<br>
+                    <b>Zone:</b> ${bin.zone}
+                    ${bin.photoHtml || ''}<br>
+
+                    <b>Bin Map Link:</b> <a href="https://earth.google.com/web/@${bin.lat},${bin.lng},20a,250d,35y,0h,0t,0r" target="_blank" rel="noopener noreferrer" style="color: #ff9800; text-decoration: underline;">View street on Google Earth ↗</a><br>`);
+                  
+                    
+
             }
 
             const li = document.createElement('li');
